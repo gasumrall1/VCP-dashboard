@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VCP Scaling Initiative | CertiGuard × TGM Strategic Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-shield">
+                        <div class="shield-icon">✓</div>
+                    </div>
+                    <div class="logo-text">
+                        <h1>CertiGuard</h1>
+                        <p class="vcp-badge">Verified Collectible Protocol</p>
+                    </div>
+                </div>
+                <div class="program-status">
+                    <div class="program-label">VCP SCALING INITIATIVE</div>
+                    <div class="program-timeline">18-Month Strategic Program</div>
+                </div>
+                <div class="partnership-badge">
+                    <span class="partnership-label">In Partnership With</span>
+                    <span class="partner-name">TGM</span>
+                </div>
+                <div class="header-stats">
+                    <div class="live-indicator">
+                        <span class="pulse"></span>
+                        <span>Live</span>
+                    </div>
+                    <div class="last-updated">
+                        Updated: <span id="lastUpdate">--:--:--</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Dashboard -->
+    <main class="dashboard">
+        <div class="container">
+            <!-- Program Overview Banner -->
+            <div class="program-overview">
+                <div class="overview-content">
+                    <h2>🎯 Strategic Objective</h2>
+                    <p class="mission-statement">Transform CertiGuard's high-accuracy verification into a scalable infrastructure, <strong>increasing authenticated item throughput by 300% over 18 months</strong> while maintaining industry-leading quality standards.</p>
+                </div>
+                <div class="overview-progress">
+                    <div class="progress-label">Program Progress</div>
+                    <div class="program-progress-bar">
+                        <div class="program-progress-fill" style="width: 61%;"></div>
+                    </div>
+                    <div class="progress-meta">
+                        <span>Month 11 of 18</span>
+                        <span class="progress-percent">61% Complete</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phase Timeline -->
+            <div class="section-header">
+                <h2>📅 Strategic Phases</h2>
+                <p>Four-phase approach to scalable, resilient verification infrastructure</p>
+            </div>
+
+            <div class="phase-timeline">
+                <div class="phase-card completed">
+                    <div class="phase-status">✓ Complete</div>
+                    <div class="phase-number">Phase 1</div>
+                    <h3>Diagnostic & Alignment</h3>
+                    <p class="phase-duration">Months 0-2</p>
+                    <ul class="phase-deliverables">
+                        <li>✓ Baseline SLA performance established</li>
+                        <li>✓ Joint capacity model validated</li>
+                        <li>✓ Bottlenecks identified & prioritized</li>
+                    </ul>
+                </div>
+
+                <div class="phase-card completed">
+                    <div class="phase-status">✓ Complete</div>
+                    <div class="phase-number">Phase 2</div>
+                    <h3>Capacity Expansion</h3>
+                    <p class="phase-duration">Months 2-9</p>
+                    <ul class="phase-deliverables">
+                        <li>✓ Staffing increased 2x</li>
+                        <li>✓ Bench capacity expansion</li>
+                        <li>✓ Cross-training programs</li>
+                        <li>✓ TGM logistics coordination</li>
+                    </ul>
+                </div>
+
+                <div class="phase-card active">
+                    <div class="phase-status">🔄 In Progress</div>
+                    <div class="phase-number">Phase 3</div>
+                    <h3>Tech & Automation</h3>
+                    <p class="phase-duration">Months 3-12</p>
+                    <ul class="phase-deliverables">
+                        <li>✓ Automated imaging system</li>
+                        <li>🔄 Condition variance detection</li>
+                        <li>🔄 Workflow orchestration</li>
+                        <li>⏳ Chain-of-custody transparency</li>
+                    </ul>
+                    <div class="phase-progress">
+                        <div class="phase-progress-bar">
+                            <div class="phase-progress-fill" style="width: 70%;"></div>
+                        </div>
+                        <span class="phase-progress-label">70% Complete</span>
+                    </div>
+                </div>
+
+                <div class="phase-card upcoming">
+                    <div class="phase-status">📋 Planned</div>
+                    <div class="phase-number">Phase 4</div>
+                    <h3>Quality & Governance</h3>
+                    <p class="phase-duration">Months 9-18</p>
+                    <ul class="phase-deliverables">
+                        <li>⏳ Dual verification protocols</li>
+                        <li>⏳ Audit programs</li>
+                        <li>⏳ Joint governance cadence</li>
+                        <li>⏳ SLA monitoring & escalation</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Hero Metric -->
+            <div class="hero-metric">
+                <div class="hero-content">
+                    <div class="hero-label">🚀 Current Daily Throughput</div>
+                    <div class="hero-value">
+                        <span class="trend-up">↑ 300%</span>
+                        <span class="hero-number" id="authVolume">0</span>
+                    </div>
+                    <div class="hero-subtitle">Target maintained • Phase 3 automation optimizing workflow</div>
+                </div>
+                <div class="hero-sparkline">
+                    <canvas id="volumeSparkline"></canvas>
+                </div>
+            </div>
+
+            <!-- Core Quality Metrics -->
+            <div class="section-header">
+                <h2>📊 Core Quality Metrics</h2>
+                <p>Critical performance indicators maintaining excellence at scale</p>
+            </div>
+
+            <div class="kpi-grid compact">
+                <!-- Error Rate -->
+                <div class="kpi-card">
+                    <div class="kpi-header">
+                        <div class="kpi-icon green">
+                            ✓
+                        </div>
+                        <div class="kpi-title">Error/Defect Rate</div>
+                    </div>
+                    <div class="kpi-value">
+                        <span class="big-number">0.4</span>
+                        <span class="percentage">%</span>
+                    </div>
+                    <div class="kpi-meta">Target: < 1% at scale</div>
+                    <div class="kpi-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill green" style="width: 96%;"></div>
+                        </div>
+                    </div>
+                    <div class="kpi-footer">
+                        <span class="status-badge status-success">✓ Exceeds Target</span>
+                    </div>
+                </div>
+
+                <!-- Authentication Accuracy -->
+                <div class="kpi-card">
+                    <div class="kpi-header">
+                        <div class="kpi-icon blue">
+                            🎯
+                        </div>
+                        <div class="kpi-title">Authentication Accuracy</div>
+                    </div>
+                    <div class="kpi-value">
+                        <span class="big-number">99.5</span>
+                        <span class="percentage">%</span>
+                    </div>
+                    <div class="kpi-meta">Quality Control</div>
+                    <div class="kpi-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill blue" style="width: 99.5%;"></div>
+                        </div>
+                    </div>
+                    <div class="kpi-footer">
+                        <span class="status-badge status-success">✓ On Target</span>
+                    </div>
+                </div>
+
+                <!-- API Sync Time -->
+                <div class="kpi-card">
+                    <div class="kpi-header">
+                        <div class="kpi-icon red">
+                            ⚡
+                        </div>
+                        <div class="kpi-title">API Sync Time</div>
+                    </div>
+                    <div class="kpi-value">
+                        <span class="big-number">1.8</span>
+                        <span class="unit">sec</span>
+                    </div>
+                    <div class="kpi-meta">Target: <2 seconds</div>
+                    <div class="kpi-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill red" style="width: 90%;"></div>
+                        </div>
+                    </div>
+                    <div class="kpi-footer">
+                        <span class="status-badge status-success">✓ Exceeds Target</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Performance Trends -->
+            <div class="section-header">
+                <h2>📈 Performance Trends</h2>
+                <p>Operational improvements and customer experience metrics</p>
+            </div>
+
+            <div class="charts-row">
+                <!-- Customer Claims -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <div>
+                            <h3>Customer Claims Trend</h3>
+                            <p class="chart-subtitle">20% reduction achieved</p>
+                        </div>
+                        <div class="metric-badge success">
+                            <span class="trend-down">↓ 20%</span>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="claimsChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- High Value Listings -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <div>
+                            <h3>High Value Listings (>$500)</h3>
+                            <p class="chart-subtitle">Strong upward momentum</p>
+                        </div>
+                        <div class="metric-badge success">
+                            <span class="trend-up">↑ 10%</span>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="listingsChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Risk Monitoring -->
+            <div class="section-header">
+                <h2>⚠️ Risk Monitoring</h2>
+                <p>Proactive management of potential headwinds</p>
+            </div>
+
+            <div class="risk-grid">
+                <div class="risk-card low">
+                    <div class="risk-header">
+                        <span class="risk-level">🟢 LOW</span>
+                        <span class="risk-title">Quality Drift</span>
+                    </div>
+                    <p>Error rate 0.4% well below 1% threshold. Dual verification protocols in place.</p>
+                </div>
+                <div class="risk-card low">
+                    <div class="risk-header">
+                        <span class="risk-level">🟢 LOW</span>
+                        <span class="risk-title">Operational Overload</span>
+                    </div>
+                    <p>Phase 2 capacity expansion complete. Workflow automation reducing manual touchpoints.</p>
+                </div>
+                <div class="risk-card low">
+                    <div class="risk-header">
+                        <span class="risk-level">🟢 LOW</span>
+                        <span class="risk-title">Security Failures</span>
+                    </div>
+                    <p>Zero chain-of-custody incidents. Enhanced protocols maintaining perfect record.</p>
+                </div>
+                <div class="risk-card low">
+                    <div class="risk-header">
+                        <span class="risk-level">🟢 LOW</span>
+                        <span class="risk-title">Technology Integration</span>
+                    </div>
+                    <p>Phase 3 automation 70% complete. Imaging and workflow systems performing excellently.</p>
+                </div>
+            </div>
+
+            <!-- eBay High Value Listings -->
+            <div class="section-header">
+                <h2>🔥 Recent High-Value Certifications</h2>
+                <p>VCP-certified collectibles commanding premium marketplace prices</p>
+            </div>
+            
+            <div class="ebay-listings">
+                <div class="ebay-card">
+                    <div class="ebay-image" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);">
+                        <div class="grade-badge psa10">VCP 10</div>
+                        <div class="card-placeholder">🏀</div>
+                    </div>
+                    <div class="ebay-details">
+                        <h4>2003 LeBron James Rookie RC</h4>
+                        <p class="ebay-cert">VCP Cert #VCP-2024-8847</p>
+                        <div class="ebay-price">$12,450.00</div>
+                        <div class="ebay-meta">
+                            <span class="ebay-bids">23 bids</span>
+                            <span class="ebay-time">2h 15m left</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ebay-card">
+                    <div class="ebay-image" style="background: linear-gradient(135deg, #2d1b00 0%, #1a0f00 100%);">
+                        <div class="grade-badge psa95">VCP 9.5</div>
+                        <div class="card-placeholder">⚾</div>
+                    </div>
+                    <div class="ebay-details">
+                        <h4>1986 Michael Jordan Fleer RC</h4>
+                        <p class="ebay-cert">VCP Cert #VCP-2024-8821</p>
+                        <div class="ebay-price">$8,975.00</div>
+                        <div class="ebay-meta">
+                            <span class="ebay-bids">Buy It Now</span>
+                            <span class="ebay-watching">47 watching</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ebay-card">
+                    <div class="ebay-image" style="background: linear-gradient(135deg, #0f2027 0%, #203a43 100%);">
+                        <div class="grade-badge psa10">VCP 10</div>
+                        <div class="card-placeholder">🏈</div>
+                    </div>
+                    <div class="ebay-details">
+                        <h4>2000 Tom Brady Playoff Contenders RC</h4>
+                        <p class="ebay-cert">VCP Cert #VCP-2024-8834</p>
+                        <div class="ebay-price">$15,200.00</div>
+                        <div class="ebay-meta">
+                            <span class="ebay-bids">31 bids</span>
+                            <span class="ebay-time">1d 4h left</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ebay-card">
+                    <div class="ebay-image" style="background: linear-gradient(135deg, #232526 0%, #414345 100%);">
+                        <div class="grade-badge psa9">VCP 9</div>
+                        <div class="card-placeholder">⚾</div>
+                    </div>
+                    <div class="ebay-details">
+                        <h4>1989 Ken Griffey Jr. Upper Deck RC</h4>
+                        <p class="ebay-cert">VCP Cert #VCP-2024-8798</p>
+                        <div class="ebay-price">$3,850.00</div>
+                        <div class="ebay-meta">
+                            <span class="ebay-bids">18 bids</span>
+                            <span class="ebay-time">5h 32m left</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Customer Testimonials -->
+            <div class="section-header">
+                <h2>💬 Collector Testimonials</h2>
+                <p>Trust and satisfaction from the VCP community</p>
+            </div>
+
+            <div class="testimonials">
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar">JM</div>
+                        <div class="testimonial-info">
+                            <h4>James Martinez</h4>
+                            <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                        </div>
+                    </div>
+                    <p class="testimonial-text">"VCP certification gave me complete confidence. The grading was spot-on and turnaround time incredible. My Jordan rookie sold for 15% more than expected - the market trusts VCP!"</p>
+                    <div class="testimonial-meta">Pro Dealer • 2 days ago</div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar">SK</div>
+                        <div class="testimonial-info">
+                            <h4>Sarah Kim</h4>
+                            <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                        </div>
+                    </div>
+                    <p class="testimonial-text">"I've used PSA, BGS, and now VCP. The consistency is unmatched. Their API integration made cataloging my 500+ card collection seamless. The transparency is game-changing!"</p>
+                    <div class="testimonial-meta">Verified Collector • 5 days ago</div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar">RP</div>
+                        <div class="testimonial-info">
+                            <h4>Robert Patterson</h4>
+                            <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                        </div>
+                    </div>
+                    <p class="testimonial-text">"As a professional dealer, VCP is now my go-to service. Zero grading deviations and consistent SLA compliance means I can trust their timelines. Absolute game changer for inventory management."</p>
+                    <div class="testimonial-meta">Pro Dealer • 1 week ago</div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar">DL</div>
+                        <div class="testimonial-info">
+                            <h4>David Lee</h4>
+                            <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                        </div>
+                    </div>
+                    <p class="testimonial-text">"The VCP 10 on my LeBron rookie was perfectly graded. Sold it for a record price - buyers immediately trust the VCP certification. The label is gorgeous and commands premium prices!"</p>
+                    <div class="testimonial-meta">Verified Buyer • 3 days ago</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
